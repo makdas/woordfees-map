@@ -1,0 +1,470 @@
+{
+  "venues": [
+    {
+      "name": "Drostdy-teater",
+      "lat": -33.9358,
+      "lng": 18.8588,
+      "category": "theatre",
+      "address": "48 Alexander St, Stellenbosch",
+      "gridRef": "B4",
+      "photo": "https://woordfees.co.za/wp-content/uploads/2022/04/Drostdy-teater.jpg"
+    },
+    {
+      "name": "Drostdy-teater Upstage",
+      "lat": -33.9356,
+      "lng": 18.8590,
+      "category": "theatre",
+      "address": "48 Alexander St, Stellenbosch",
+      "gridRef": "B4"
+    },
+    {
+      "name": "Adam Small-ouditorium",
+      "lat": -33.9339,
+      "lng": 18.8610,
+      "category": "theatre",
+      "address": "15 Victoria St, Stellenbosch",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Adam Small-laboratorium",
+      "lat": -33.9337,
+      "lng": 18.8612,
+      "category": "theatre",
+      "address": "15 Victoria St, Stellenbosch",
+      "gridRef": "B5"
+    },
+    {
+      "name": "Standard Bank Endler",
+      "lat": -33.9341,
+      "lng": 18.8665,
+      "category": "concert",
+      "address": "Cnr Victoria & Neethling St, Stellenbosch",
+      "gridRef": "C5"
+    },
+    {
+      "name": "US Konservatorium-voorportaal",
+      "lat": -33.9342,
+      "lng": 18.8663,
+      "category": "concert",
+      "address": "Cnr Victoria & Neethling St, Stellenbosch",
+      "gridRef": "C5"
+    },
+    {
+      "name": "US Konservatorium-amfiteater",
+      "lat": -33.9343,
+      "lng": 18.8668,
+      "category": "concert",
+      "address": "Cnr Victoria & Neethling St, Stellenbosch",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Hofmeyrsaal",
+      "lat": -33.9382,
+      "lng": 18.8626,
+      "category": "concert",
+      "address": "39 Church St, Stellenbosch",
+      "gridRef": "C4"
+    },
+    {
+      "name": "Neelsie Cinema 1 & 2",
+      "lat": -33.9328,
+      "lng": 18.8655,
+      "category": "university",
+      "address": "De Beer Rd, Neelsie Student Centre",
+      "gridRef": "C6"
+    },
+    {
+      "name": "Jan Mouton-gebou",
+      "lat": -33.9325,
+      "lng": 18.8662,
+      "category": "university",
+      "address": "7 De Beer Rd, Stellenbosch",
+      "gridRef": "C6"
+    },
+    {
+      "name": "US Museum",
+      "lat": -33.9352,
+      "lng": 18.8630,
+      "category": "university",
+      "address": "52 Ryneveld St, Stellenbosch",
+      "gridRef": "C5"
+    },
+    {
+      "name": "US Biblioteek-ouditorium",
+      "lat": -33.9323,
+      "lng": 18.8583,
+      "category": "university",
+      "address": "Victoria St, Stellenbosch University",
+      "gridRef": "C5"
+    },
+    {
+      "name": "G.G. Cillié-gebou",
+      "lat": -33.9333,
+      "lng": 18.8613,
+      "category": "university",
+      "address": "Ryneveld St, Stellenbosch University",
+      "gridRef": "B5"
+    },
+    {
+      "name": "Fismer",
+      "lat": -33.9343,
+      "lng": 18.8668,
+      "category": "university",
+      "address": "Cnr Victoria & Neethling St, Stellenbosch",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Ou Hoofgebou",
+      "lat": -33.9338,
+      "lng": 18.8620,
+      "category": "university",
+      "address": "Ryneveld St, Stellenbosch University",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Lettere en Sosiale Wetenskappe-gebou",
+      "lat": -33.9335,
+      "lng": 18.8616,
+      "category": "university",
+      "address": "Ryneveld St, Stellenbosch University",
+      "gridRef": "B5"
+    },
+    {
+      "name": "Krotoa-gebou",
+      "lat": -33.9350,
+      "lng": 18.8632,
+      "category": "university",
+      "address": "52 Ryneveld St, Stellenbosch University",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Fakulteit Teologie",
+      "lat": -33.9393,
+      "lng": 18.8620,
+      "category": "university",
+      "address": "171 Dorp St, Stellenbosch",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Ou Luckhoff-gebou",
+      "lat": -33.9313,
+      "lng": 18.8591,
+      "category": "university",
+      "address": "11 Banghoek Rd, Stellenbosch",
+      "gridRef": "B6"
+    },
+    {
+      "name": "Academia-koshuis",
+      "lat": -33.9272,
+      "lng": 18.8681,
+      "category": "university",
+      "address": "Cnr Bosman & Banghoek St, Stellenbosch",
+      "gridRef": "B6"
+    },
+    {
+      "name": "Erfurthuis",
+      "lat": -33.9354,
+      "lng": 18.8622,
+      "category": "heritage",
+      "address": "37 Ryneveld St, Stellenbosch",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Moederkerk",
+      "lat": -33.9376,
+      "lng": 18.8642,
+      "category": "heritage",
+      "address": "2 Drostdy St, Stellenbosch",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Kruiskerk",
+      "lat": -33.9346,
+      "lng": 18.8621,
+      "category": "heritage",
+      "address": "Cnr Victoria & Ryneveld St, Stellenbosch",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Oude Leeskamer",
+      "lat": -33.9383,
+      "lng": 18.8636,
+      "category": "heritage",
+      "address": "182 Dorp St, Stellenbosch",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Stadsaal",
+      "lat": -33.9363,
+      "lng": 18.8613,
+      "category": "heritage",
+      "address": "26 Andringa St, Stellenbosch",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Vroueverenigingsaal",
+      "lat": -33.9378,
+      "lng": 18.8638,
+      "category": "heritage",
+      "address": "Drostdy St, Stellenbosch",
+      "gridRef": "A4"
+    },
+    {
+      "name": "kykNET Rhenish Girls' High",
+      "lat": -33.9457,
+      "lng": 18.8579,
+      "category": "school",
+      "address": "10 Koch Rd, Krigeville, Stellenbosch",
+      "gridRef": "D3"
+    },
+    {
+      "name": "HMS Bloemhof-skoolsaal",
+      "lat": -33.9436,
+      "lng": 18.8569,
+      "category": "school",
+      "address": "Koch St, Dalsig, Stellenbosch",
+      "gridRef": "C4"
+    },
+    {
+      "name": "HMS Bloemhof-sentrum",
+      "lat": -33.9438,
+      "lng": 18.8565,
+      "category": "school",
+      "address": "Koch St, Dalsig, Stellenbosch",
+      "gridRef": "D3"
+    },
+    {
+      "name": "HS Luckhoff-skoolsaal",
+      "lat": -33.9191,
+      "lng": 18.8851,
+      "category": "school",
+      "address": "167 Bloekom St, Idas Valley",
+      "gridRef": "Inlas"
+    },
+    {
+      "name": "Idasvallei Primêr",
+      "lat": -33.9188,
+      "lng": 18.8836,
+      "category": "school",
+      "address": "Bloekomlaan, Idas Valley",
+      "gridRef": "Inlas"
+    },
+    {
+      "name": "St. Idas Primêr",
+      "lat": -33.9243,
+      "lng": 18.8791,
+      "category": "school",
+      "address": "Luckhoffstraat, Idas Valley",
+      "gridRef": "Inlas"
+    },
+    {
+      "name": "RSG/ATKV-vierkant",
+      "lat": -33.9350,
+      "lng": 18.8635,
+      "category": "outdoor",
+      "address": "By US Museum, Ryneveld St",
+      "gridRef": "D5"
+    },
+    {
+      "name": "Jan Marais-natuurreservaat",
+      "lat": -33.9325,
+      "lng": 18.8760,
+      "category": "outdoor",
+      "address": "Banghoek Rd, Stellenbosch",
+      "gridRef": "C7"
+    },
+    {
+      "name": "Ryneveldstraat",
+      "lat": -33.9348,
+      "lng": 18.8625,
+      "category": "outdoor",
+      "address": "Ryneveld St (straataktiwiteite)",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Victoriastraat (straatmyl)",
+      "lat": -33.9340,
+      "lng": 18.8620,
+      "category": "outdoor",
+      "address": "Victoria St (straataktiwiteite)",
+      "gridRef": "C6"
+    },
+    {
+      "name": "Netwerk24 Diskoerstent",
+      "lat": -33.9349,
+      "lng": 18.8628,
+      "category": "outdoor",
+      "address": "Agter US Museum, Ryneveld St",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Lanzerac",
+      "lat": -33.9375,
+      "lng": 18.8939,
+      "category": "wine_estate",
+      "address": "Lanzerac Rd, Stellenbosch",
+      "gridRef": "Inlas"
+    },
+    {
+      "name": "Libertasplaas",
+      "lat": -33.9403,
+      "lng": 18.8395,
+      "category": "wine_estate",
+      "address": "Cnr Adam Tas & Oude Libertas Rd",
+      "gridRef": "D1"
+    },
+    {
+      "name": "Die Khaya-kafee",
+      "lat": -33.9345,
+      "lng": 18.8618,
+      "category": "food_drink",
+      "address": "Ryneveld St, Stellenbosch",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Die Plataan-kafee",
+      "lat": -33.9354,
+      "lng": 18.8622,
+      "category": "food_drink",
+      "address": "37 Ryneveld St, by US Museum",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Netwerk24 Feeskafee",
+      "lat": -33.9351,
+      "lng": 18.8626,
+      "category": "food_drink",
+      "address": "By US Museum, Ryneveld St",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Eko-restaurant",
+      "lat": -33.9336,
+      "lng": 18.8608,
+      "category": "food_drink",
+      "address": "Victoria St, Stellenbosch",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Kaartjiekantoor & Spaar Bar",
+      "lat": -33.9353,
+      "lng": 18.8623,
+      "category": "food_drink",
+      "address": "Ryneveld St, Stellenbosch",
+      "gridRef": "C5"
+    },
+    {
+      "name": "EasyEquities Skrywerskamer",
+      "lat": -33.9344,
+      "lng": 18.8619,
+      "category": "food_drink",
+      "address": "Die Khaya, Ryneveld St",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Exclusive Books",
+      "lat": -33.9355,
+      "lng": 18.8601,
+      "category": "food_drink",
+      "address": "14 Andringa St (Eikestad Mall)",
+      "gridRef": "C5"
+    },
+    {
+      "name": "Gus-galery",
+      "lat": -33.9387,
+      "lng": 18.8600,
+      "category": "heritage",
+      "address": "Cnr Bird & Dorp St, Stellenbosch",
+      "gridRef": "C4"
+    },
+    {
+      "name": "Open Window Filmstudio",
+      "lat": -33.9396,
+      "lng": 18.8476,
+      "category": "theatre",
+      "address": "1 Distillery Rd, Stellenbosch",
+      "gridRef": "B3"
+    },
+    {
+      "name": "Maria's Manor",
+      "lat": -33.9401,
+      "lng": 18.8629,
+      "category": "heritage",
+      "address": "Noordwal West, Stellenbosch",
+      "gridRef": "D4"
+    },
+    {
+      "name": "Parker & Pendel",
+      "lat": -33.9448,
+      "lng": 18.8586,
+      "category": "food_drink",
+      "address": "Koch St, Krigeville",
+      "gridRef": "E3"
+    }
+  ],
+  "facilities": [
+    {
+      "name": "Parkering: Eikestad Mall",
+      "lat": -33.9353,
+      "lng": 18.8600,
+      "type": "parking",
+      "address": "Andringa St, Stellenbosch"
+    },
+    {
+      "name": "Parkering: Dorp St",
+      "lat": -33.9385,
+      "lng": 18.8582,
+      "type": "parking",
+      "address": "Dorp St (naby Alexander St)"
+    },
+    {
+      "name": "Parkering: Universiteit (Neelsie)",
+      "lat": -33.9318,
+      "lng": 18.8648,
+      "type": "parking",
+      "address": "De Beer Rd, Stellenbosch"
+    },
+    {
+      "name": "Parkering: Merriman Ave",
+      "lat": -33.9310,
+      "lng": 18.8595,
+      "type": "parking",
+      "address": "Merriman Ave, Stellenbosch"
+    },
+    {
+      "name": "Ablusiegeriewe: Eikestad Mall",
+      "lat": -33.9355,
+      "lng": 18.8603,
+      "type": "toilets",
+      "address": "Eikestad Mall, Andringa St"
+    },
+    {
+      "name": "Ablusiegeriewe: Die Braak",
+      "lat": -33.9370,
+      "lng": 18.8610,
+      "type": "toilets",
+      "address": "Die Braak, Plein St"
+    },
+    {
+      "name": "Ablusiegeriewe: Neelsie",
+      "lat": -33.9330,
+      "lng": 18.8653,
+      "type": "toilets",
+      "address": "Neelsie Student Centre"
+    }
+  ],
+  "categories": {
+    "theatre": { "label": "Teater & Verhoog", "color": "#EF5862", "icon": "fa-masks-theater" },
+    "concert": { "label": "Konsert & Musiek", "color": "#8975F1", "icon": "fa-music" },
+    "university": { "label": "Universiteit", "color": "#285FC6", "icon": "fa-graduation-cap" },
+    "school": { "label": "Skole", "color": "#F6AA22", "icon": "fa-school" },
+    "heritage": { "label": "Kerk & Erfenis", "color": "#548744", "icon": "fa-landmark" },
+    "outdoor": { "label": "Buitelug & Tuin", "color": "#94DFE4", "icon": "fa-tree" },
+    "wine_estate": { "label": "Wynlandgoed", "color": "#F16844", "icon": "fa-wine-glass" },
+    "food_drink": { "label": "Eet & Drink", "color": "#FDD400", "icon": "fa-utensils" }
+  },
+  "facilityTypes": {
+    "parking": { "label": "Parkering", "color": "#424A65", "icon": "fa-square-parking" },
+    "toilets": { "label": "Ablusiegeriewe", "color": "#424A65", "icon": "fa-restroom" }
+  }
+}

@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Woordfees Feeskaart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #EF5862;
+      --secondary: #424A65;
+      --text: #4A515E;
+      --accent-light: #FF8B82;
+      --accent-teal: #94DFE4;
+      --light-bg: #F4F4F4;
+      --white: #FFFFFF;
+      --sidebar-width: 360px;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: var(--secondary);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 64px;
+      z-index: 1000;
+      flex-shrink: 0;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .header h1 {
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0.5px;
+    }
+    .header .subtitle {
+      font-size: 13px;
+      opacity: 0.7;
+      font-weight: 400;
+    }
+    .header .date-badge {
+      background: var(--primary);
+      color: var(--white);
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .header-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-locate {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.3s;
+    }
+    .btn-locate:hover { background: #d94a53; }
+    .btn-sidebar-toggle {
+      display: none;
+      background: none;
+      border: 2px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .main {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--white);
+      border-right: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 900;
+      transition: transform 0.3s ease;
+    }
+    .sidebar-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .search-box {
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border: 2px solid #e5e7eb;
+      border-radius: 30px;
+      font-size: 14px;
+      font-family: 'Open Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-box input:focus { border-color: var(--primary); }
+    .search-box i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9ca3af;
+      font-size: 14px;
+    }
+
+    /* ── FILTERS ── */
+    .filters {
+      padding: 12px 20px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .filter-section-title {
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 30px;
+      border: 2px solid;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      user-select: none;
+      background: var(--white);
+    }
+    .filter-pill.active {
+      color: var(--white) !important;
+    }
+    .filter-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .filter-pill .count {
+      font-size: 10px;
+      opacity: 0.7;
+      margin-left: 2px;
+    }
+
+    /* ── FACILITY TOGGLES ── */
+    .facility-toggles {
+      padding: 10px 20px;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      gap: 8px;
+    }
+    .facility-toggle {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 30px;
+      border: 2px solid var(--secondary);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--secondary);
+      background: var(--white);
+      transition: all 0.2s;
+      user-select: none;
+    }
+    .facility-toggle.active {
+      background: var(--secondary);
+      color: var(--white);
+    }
+
+    /* ── VENUE LIST ── */
+    .venue-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 0;
+    }
+    .venue-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: background 0.15s;
+      border-left: 3px solid transparent;
+    }
+    .venue-item:hover {
+      background: var(--light-bg);
+    }
+    .venue-item.active {
+      background: #fef2f2;
+      border-left-color: var(--primary);
+    }
+    .venue-item .venue-pin {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .venue-item .venue-info h3 {
+      font-family: 'Work Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.3;
+    }
+    .venue-item .venue-info .venue-address {
+      font-size: 11px;
+      color: #9ca3af;
+      line-height: 1.3;
+    }
+    .venue-item .venue-distance {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--primary);
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .venue-count {
+      padding: 8px 20px;
+      font-size: 12px;
+      color: #9ca3af;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    /* ── MAP ── */
+    #map {
+      flex: 1;
+      z-index: 1;
+    }
+
+    /* ── CUSTOM MARKERS ── */
+    .custom-marker {
+      position: relative;
+      width: 30px;
+      height: 40px;
+    }
+    .marker-pin {
+      width: 30px;
+      height: 30px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    }
+    .marker-pin i {
+      transform: rotate(45deg);
+      color: white;
+      font-size: 12px;
+    }
+    .marker-pin::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      background: inherit;
+      opacity: 0.3;
+    }
+
+    /* ── FACILITY MARKERS ── */
+    .facility-marker {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+      border: 2px solid var(--white);
+    }
+    .facility-marker i {
+      color: var(--white);
+      font-size: 10px;
+    }
+
+    /* ── POPUP ── */
+    .leaflet-popup-content-wrapper {
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      padding: 0;
+    }
+    .leaflet-popup-content {
+      margin: 0;
+      min-width: 240px;
+      max-width: 280px;
+    }
+    .popup-content {
+      padding: 0;
+    }
+    .popup-photo {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 12px 12px 0 0;
+      display: block;
+    }
+    .popup-photo-placeholder {
+      width: 100%;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px 12px 0 0;
+      font-size: 28px;
+      color: var(--white);
+    }
+    .popup-body {
+      padding: 14px 16px;
+    }
+    .popup-category {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 10px;
+      border-radius: 30px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .popup-name {
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--secondary);
+      margin-bottom: 4px;
+    }
+    .popup-address {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-bottom: 8px;
+    }
+    .popup-address i { margin-right: 4px; }
+    .popup-walking {
+      font-size: 12px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .popup-walking i { margin-right: 4px; }
+    .popup-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .popup-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .popup-btn-primary {
+      background: var(--secondary);
+      color: var(--white) !important;
+    }
+    .popup-btn-primary:hover { background: #2f3549; }
+    .popup-btn-secondary {
+      background: var(--light-bg);
+      color: var(--secondary) !important;
+    }
+    .popup-btn-secondary:hover { background: #e5e7eb; }
+
+    /* ── CLUSTER STYLING ── */
+    .marker-cluster-small,
+    .marker-cluster-medium,
+    .marker-cluster-large {
+      background: rgba(239, 88, 98, 0.2) !important;
+    }
+    .marker-cluster-small div,
+    .marker-cluster-medium div,
+    .marker-cluster-large div {
+      background: var(--primary) !important;
+      color: var(--white) !important;
+      font-family: 'Work Sans', sans-serif;
+      font-weight: 700;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--accent-light);
+      color: var(--white);
+      text-align: center;
+      padding: 8px 20px;
+      font-size: 11px;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+    .footer a {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    /* ── LOCATE BUTTON ON MAP ── */
+    .locate-map-btn {
+      background: var(--white);
+      border: 2px solid rgba(0,0,0,0.15);
+      border-radius: 8px;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      transition: all 0.2s;
+      font-size: 18px;
+      color: var(--secondary);
+    }
+    .locate-map-btn:hover {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+    .locate-map-btn.active {
+      color: var(--primary);
+    }
+
+    /* ── MOBILE BOTTOM SHEET ── */
+    .mobile-sheet-handle {
+      display: none;
+      width: 40px;
+      height: 4px;
+      background: #d1d5db;
+      border-radius: 2px;
+      margin: 8px auto;
+    }
+
+    /* ── MOBILE RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .header {
+        height: 56px;
+        padding: 0 16px;
+      }
+      .header h1 { font-size: 18px; }
+      .header .date-badge { display: none; }
+      .btn-locate { display: none; }
+      .btn-sidebar-toggle { display: flex; }
+
+      .sidebar {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: 50vh;
+        border-right: none;
+        border-top: 1px solid #e5e7eb;
+        border-radius: 16px 16px 0 0;
+        transform: translateY(calc(100% - 56px));
+        box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+      }
+      .sidebar.open {
+        transform: translateY(0);
+      }
+      .sidebar.collapsed {
+        transform: translateY(100%);
+      }
+      .mobile-sheet-handle { display: block; }
+
+      .filter-pills { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+      .filter-pill { white-space: nowrap; flex-shrink: 0; }
+
+      .footer { display: none; }
+    }
+
+    /* ── LOADING STATE ── */
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s;
+    }
+    .loading-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+      display: none;
+    }
+    .loading-overlay h1 {
+      font-family: 'Work Sans', sans-serif;
+      color: var(--white);
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    .loading-overlay p {
+      color: var(--accent-light);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .loading-spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(255,255,255,0.2);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── SCROLLBAR ── */
+    .venue-list::-webkit-scrollbar { width: 6px; }
+    .venue-list::-webkit-scrollbar-track { background: transparent; }
+    .venue-list::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+    .venue-list::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+  </style>
+</head>
+<body>
+
+  <!-- LOADING -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <h1>Woordfees</h1>
+    <p>Feeskaart laai...</p>
+    <div class="loading-spinner"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-left">
+      <h1>Woordfees <span class="subtitle">Feeskaart</span></h1>
+      <span class="date-badge">3 – 11 OKT 2026</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn-locate" id="btnLocate" title="Vind my ligging">
+        <i class="fa-solid fa-location-crosshairs"></i> Jou Ligging
+      </button>
+      <button class="btn-sidebar-toggle" id="btnSidebarToggle">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <div class="main">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="mobile-sheet-handle" id="sheetHandle"></div>
+
+      <!-- SEARCH -->
+      <div class="sidebar-header">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Soek 'n venue...">
+        </div>
+      </div>
+
+      <!-- CATEGORY FILTERS -->
+      <div class="filters">
+        <div class="filter-section-title">Kategorieë</div>
+        <div class="filter-pills" id="filterPills"></div>
+      </div>
+
+      <!-- FACILITY TOGGLES -->
+      <div class="facility-toggles" id="facilityToggles"></div>
+
+      <!-- VENUE COUNT -->
+      <div class="venue-count" id="venueCount"></div>
+
+      <!-- VENUE LIST -->
+      <div class="venue-list" id="venueList"></div>
+    </aside>
+
+    <!-- MAP -->
+    <div id="map"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <a href="https://woordfees.co.za" target="_blank">woordfees.co.za</a> &nbsp;·&nbsp; Interaktiewe Feeskaart PoC
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script>
+    (async function() {
+      // ── Load venue data ──
+      const res = await fetch('venues.json');
+      const data = await res.json();
+      const { venues, facilities, categories, facilityTypes } = data;
+
+      // ── State ──
+      let activeCategories = new Set(Object.keys(categories));
+      let activeFacilities = new Set();
+      let userLocation = null;
+      let userMarker = null;
+      let searchQuery = '';
+      let activeVenueItem = null;
+
+      // ── Init map ──
+      const map = L.map('map', {
+        center: [-33.9346, 18.8620],
+        zoom: 16,
+        zoomControl: false
+      });
+
+      L.control.zoom({ position: 'topright' }).addTo(map);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a>',
+        maxZoom: 19
+      }).addTo(map);
+
+      // ── Custom locate control ──
+      const LocateControl = L.Control.extend({
+        options: { position: 'topright' },
+        onAdd: function() {
+          const btn = L.DomUtil.create('div', 'locate-map-btn');
+          btn.innerHTML = '<i class="fa-solid fa-location-crosshairs"></i>';
+          btn.title = 'Jou ligging';
+          L.DomEvent.disableClickPropagation(btn);
+          btn.addEventListener('click', locateUser);
+          this._btn = btn;
+          return btn;
+        }
+      });
+      new LocateControl().addTo(map);
+
+      // ── Create marker icon ──
+      function createMarkerIcon(color, iconClass) {
+        return L.divIcon({
+          className: 'custom-marker',
+          html: `<div class="marker-pin" style="background:${color}"><i class="fa-solid ${iconClass}"></i></div>`,
+          iconSize: [30, 40],
+          iconAnchor: [15, 40],
+          popupAnchor: [0, -40]
+        });
+      }
+
+      function createFacilityIcon(iconClass) {
+        return L.divIcon({
+          className: '',
+          html: `<div class="facility-marker"><i class="fa-solid ${iconClass}"></i></div>`,
+          iconSize: [24, 24],
+          iconAnchor: [12, 12],
+          popupAnchor: [0, -14]
+        });
+      }
+
+      // ── Walking distance calc ──
+      function getDistance(lat1, lng1, lat2, lng2) {
+        const R = 6371e3;
+        const toRad = d => d * Math.PI / 180;
+        const dLat = toRad(lat2 - lat1);
+        const dLng = toRad(lng2 - lng1);
+        const a = Math.sin(dLat/2)**2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng/2)**2;
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+      }
+
+      function formatWalking(meters) {
+        if (meters < 1000) return `${Math.round(meters)}m`;
+        return `${(meters/1000).toFixed(1)}km`;
+      }
+
+      function walkingTime(meters) {
+        const mins = Math.round(meters / 80); // ~80m/min walking speed
+        if (mins < 1) return '< 1 min';
+        return `${mins} min`;
+      }
+
+      // ── Popup HTML ──
+      function createPopup(venue) {
+        const cat = categories[venue.category];
+        let walkingHtml = '';
+        if (userLocation) {
+          const dist = getDistance(userLocation.lat, userLocation.lng, venue.lat, venue.lng);
+          walkingHtml = `<div class="popup-walking" style="display:flex;align-items:center;gap:4px;">
+            <i class="fa-solid fa-person-walking"></i> ${formatWalking(dist)} &middot; ${walkingTime(dist)} stap
+          </div>`;
+        }
+
+        const photoHtml = venue.photo
+          ? `<img class="popup-photo" src="${venue.photo}" alt="${venue.name}" onerror="this.style.display='none'">`
+          : `<div class="popup-photo-placeholder" style="background:${cat.color}"><i class="fa-solid ${cat.icon}"></i></div>`;
+
+        const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${venue.lat},${venue.lng}`;
+
+        return `<div class="popup-content">
+          ${photoHtml}
+          <div class="popup-body">
+            <span class="popup-category" style="background:${cat.color}">
+              <i class="fa-solid ${cat.icon}"></i> ${cat.label}
+            </span>
+            <div class="popup-name">${venue.name}</div>
+            <div class="popup-address"><i class="fa-solid fa-location-dot"></i> ${venue.address}</div>
+            ${walkingHtml}
+            <div class="popup-actions">
+              <a class="popup-btn popup-btn-primary" href="${directionsUrl}" target="_blank" rel="noopener">
+                <i class="fa-solid fa-diamond-turn-right"></i> Aanwysings
+              </a>
+              <button class="popup-btn popup-btn-secondary" onclick="navigator.share?.({title:'${venue.name.replace(/'/g, "\\'")}',url:'${directionsUrl}'}).catch(()=>{})">
+                <i class="fa-solid fa-share-nodes"></i> Deel
+              </button>
+            </div>
+          </div>
+        </div>`;
+      }
+
+      // ── Marker cluster group ──
+      const clusterGroup = L.markerClusterGroup({
+        maxClusterRadius: 40,
+        spiderfyOnMaxZoom: true,
+        showCoverageOnHover: false,
+        disableClusteringAtZoom: 17
+      });
+      map.addLayer(clusterGroup);
+
+      // ── Create venue markers ──
+      const venueMarkers = venues.map(venue => {
+        const cat = categories[venue.category];
+        const marker = L.marker([venue.lat, venue.lng], {
+          icon: createMarkerIcon(cat.color, cat.icon)
+        });
+        marker.bindPopup(() => createPopup(venue), { maxWidth: 280, className: '' });
+        marker.venueData = venue;
+        return marker;
+      });
+
+      // ── Facility markers ──
+      const facilityLayers = {};
+      Object.keys(facilityTypes).forEach(type => {
+        facilityLayers[type] = L.layerGroup();
+        facilities.filter(f => f.type === type).forEach(f => {
+          const ft = facilityTypes[type];
+          const marker = L.marker([f.lat, f.lng], {
+            icon: createFacilityIcon(ft.icon)
+          });
+          marker.bindPopup(`<div class="popup-content"><div class="popup-body">
+            <div class="popup-name">${f.name}</div>
+            <div class="popup-address"><i class="fa-solid fa-location-dot"></i> ${f.address}</div>
+          </div></div>`, { maxWidth: 240 });
+          facilityLayers[type].addLayer(marker);
+        });
+      });
+
+      // ── Render filters ──
+      function renderFilters() {
+        const pillsEl = document.getElementById('filterPills');
+        pillsEl.innerHTML = '';
+        Object.entries(categories).forEach(([key, cat]) => {
+          const count = venues.filter(v => v.category === key).length;
+          const pill = document.createElement('button');
+          pill.className = `filter-pill ${activeCategories.has(key) ? 'active' : ''}`;
+          pill.style.borderColor = cat.color;
+          pill.style.color = activeCategories.has(key) ? '#fff' : cat.color;
+          pill.style.background = activeCategories.has(key) ? cat.color : '#fff';
+          pill.innerHTML = `<i class="fa-solid ${cat.icon}"></i> ${cat.label} <span class="count">${count}</span>`;
+          pill.addEventListener('click', () => {
+            if (activeCategories.has(key)) activeCategories.delete(key);
+            else activeCategories.add(key);
+            renderFilters();
+            updateMarkers();
+          });
+          pillsEl.appendChild(pill);
+        });
+      }
+
+      function renderFacilityToggles() {
+        const el = document.getElementById('facilityToggles');
+        el.innerHTML = '';
+        Object.entries(facilityTypes).forEach(([key, ft]) => {
+          const btn = document.createElement('button');
+          btn.className = `facility-toggle ${activeFacilities.has(key) ? 'active' : ''}`;
+          btn.innerHTML = `<i class="fa-solid ${ft.icon}"></i> ${ft.label}`;
+          btn.addEventListener('click', () => {
+            if (activeFacilities.has(key)) {
+              activeFacilities.delete(key);
+              map.removeLayer(facilityLayers[key]);
+            } else {
+              activeFacilities.add(key);
+              map.addLayer(facilityLayers[key]);
+            }
+            renderFacilityToggles();
+          });
+          el.appendChild(btn);
+        });
+      }
+
+      // ── Update markers on map ──
+      function getFilteredVenues() {
+        return venues.filter(v => {
+          if (!activeCategories.has(v.category)) return false;
+          if (searchQuery) {
+            const q = searchQuery.toLowerCase();
+            return v.name.toLowerCase().includes(q) || v.address.toLowerCase().includes(q);
+          }
+          return true;
+        });
+      }
+
+      function updateMarkers() {
+        clusterGroup.clearLayers();
+        const filtered = getFilteredVenues();
+        venueMarkers.forEach(m => {
+          if (filtered.includes(m.venueData)) {
+            clusterGroup.addLayer(m);
+          }
+        });
+        renderVenueList(filtered);
+      }
+
+      // ── Render venue list ──
+      function renderVenueList(filtered) {
+        const listEl = document.getElementById('venueList');
+        const countEl = document.getElementById('venueCount');
+        countEl.textContent = `${filtered.length} van ${venues.length} venues`;
+
+        // Sort by distance if we have location
+        if (userLocation) {
+          filtered.sort((a, b) => {
+            const da = getDistance(userLocation.lat, userLocation.lng, a.lat, a.lng);
+            const db = getDistance(userLocation.lat, userLocation.lng, b.lat, b.lng);
+            return da - db;
+          });
+        }
+
+        listEl.innerHTML = '';
+        filtered.forEach(venue => {
+          const cat = categories[venue.category];
+          const item = document.createElement('div');
+          item.className = 'venue-item';
+          item.dataset.name = venue.name;
+
+          let distHtml = '';
+          if (userLocation) {
+            const dist = getDistance(userLocation.lat, userLocation.lng, venue.lat, venue.lng);
+            distHtml = `<span class="venue-distance"><i class="fa-solid fa-person-walking"></i> ${walkingTime(dist)}</span>`;
+          }
+
+          item.innerHTML = `
+            <div class="venue-pin" style="background:${cat.color}">
+              <i class="fa-solid ${cat.icon}"></i>
+            </div>
+            <div class="venue-info">
+              <h3>${venue.name}</h3>
+              <span class="venue-address">${venue.address}</span>
+            </div>
+            ${distHtml}
+          `;
+
+          item.addEventListener('click', () => {
+            map.setView([venue.lat, venue.lng], 18, { animate: true });
+            const marker = venueMarkers.find(m => m.venueData === venue);
+            if (marker) {
+              setTimeout(() => marker.openPopup(), 300);
+            }
+            // Highlight active
+            if (activeVenueItem) activeVenueItem.classList.remove('active');
+            item.classList.add('active');
+            activeVenueItem = item;
+
+            // On mobile, collapse sidebar
+            if (window.innerWidth <= 768) {
+              document.getElementById('sidebar').classList.remove('open');
+            }
+          });
+
+          listEl.appendChild(item);
+        });
+      }
+
+      // ── Search ──
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        updateMarkers();
+      });
+
+      // ── Locate user ──
+      async function locateUser() {
+        if (!navigator.geolocation) return alert('Geolokasie word nie ondersteun nie.');
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            userLocation = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            if (userMarker) map.removeLayer(userMarker);
+            userMarker = L.circleMarker([userLocation.lat, userLocation.lng], {
+              radius: 8,
+              fillColor: '#4285f4',
+              fillOpacity: 1,
+              color: '#fff',
+              weight: 3
+            }).addTo(map);
+            userMarker.bindPopup('<b>Jou ligging</b>').openPopup();
+            map.setView([userLocation.lat, userLocation.lng], 16);
+            updateMarkers(); // Refresh distances
+          },
+          () => alert('Kon nie jou ligging kry nie. Maak seker GPS is aan.'),
+          { enableHighAccuracy: true }
+        );
+      }
+
+      document.getElementById('btnLocate').addEventListener('click', locateUser);
+
+      // ── Mobile sidebar toggle ──
+      const sidebar = document.getElementById('sidebar');
+      document.getElementById('btnSidebarToggle').addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+      });
+      document.getElementById('sheetHandle').addEventListener('click', () => {
+        sidebar.classList.toggle('open');
+      });
+
+      // ── Init ──
+      renderFilters();
+      renderFacilityToggles();
+      updateMarkers();
+
+      // Hide loading
+      setTimeout(() => {
+        document.getElementById('loadingOverlay').classList.add('hidden');
+      }, 600);
+
+    })();
+  </script>
+</body>
+</html>
